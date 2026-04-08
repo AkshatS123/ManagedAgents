@@ -1,0 +1,21 @@
+{
+  "defaults": {
+    "timeout_seconds": 300,
+    "max_retries": 1
+  },
+  "tasks": [
+    {
+      "id": "research-agentic-frameworks",
+      "prompt": "Research and summarize the top 5 open-source agentic AI frameworks as of 2025. For each: name, key features, GitHub stars estimate, and primary use case. Format as a markdown table followed by a brief paragraph on each.",
+      "system_override": "You are a technical research analyst. Be precise, cite sources where possible, and keep summaries under 150 words each."
+    },
+    {
+      "id": "research-vector-databases",
+      "prompt": "Compare Pinecone, Weaviate, and Qdrant vector databases on: query latency benchmarks, pricing model, filtering capabilities, and managed service quality as of 2025. Output a markdown comparison table."
+    },
+    {
+      "id": "research-llm-context-windows",
+      "prompt": "What are the current context window limits for GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro, and Llama 3.1 405B? How do these affect practical usage for long-document tasks? Output a markdown table and a 200-word summary."
+    }
+  ]
+}

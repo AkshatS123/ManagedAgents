@@ -1,0 +1,24 @@
+{
+  "defaults": {
+    "timeout_seconds": 180,
+    "max_retries": 2,
+    "system_override": "You are a security-focused code auditor. Be thorough and concise. Structure your output with: ## Summary, ## Critical Issues, ## Warnings, ## Recommendations."
+  },
+  "tasks": [
+    {
+      "id": "audit-stripe-adapter",
+      "prompt": "Audit this Stripe payment adapter for security vulnerabilities, injection risks, and credential handling issues:\n\n```python\nimport stripe\nimport os\n\nclass StripeAdapter:\n    def __init__(self):\n        stripe.api_key = os.getenv('STRIPE_KEY')\n\n    def charge(self, amount, currency, source, description):\n        return stripe.Charge.create(\n            amount=amount,\n            currency=currency,\n            source=source,\n            description=description\n        )\n```",
+      "metadata": { "module": "stripe" }
+    },
+    {
+      "id": "audit-paypal-adapter",
+      "prompt": "Audit this PayPal payment adapter for security vulnerabilities, injection risks, and credential handling issues:\n\n```python\nimport requests\nimport os\n\nclass PayPalAdapter:\n    BASE_URL = 'https://api.paypal.com'\n\n    def __init__(self):\n        self.client_id = os.getenv('PAYPAL_CLIENT_ID')\n        self.secret = os.getenv('PAYPAL_SECRET')\n\n    def get_token(self):\n        resp = requests.post(\n            f'{self.BASE_URL}/v1/oauth2/token',\n            auth=(self.client_id, self.secret),\n            data={'grant_type': 'client_credentials'}\n        )\n        return resp.json()['access_token']\n\n    def create_order(self, amount, currency, user_description):\n        token = self.get_token()\n        payload = {\n            'intent': 'CAPTURE',\n            'purchase_units': [{\n                'amount': {'currency_code': currency, 'value': str(amount)},\n                'description': user_description\n            }]\n        }\n        resp = requests.post(\n            f'{self.BASE_URL}/v2/checkout/orders',\n            headers={'Authorization': f'Bearer {token}'},\n            json=payload\n        )\n        return resp.json()\n```",
+      "metadata": { "module": "paypal" }
+    },
+    {
+      "id": "audit-square-adapter",
+      "prompt": "Audit this Square payment adapter for security vulnerabilities:\n\n```python\nfrom square.client import Client\nimport os\n\nclass SquareAdapter:\n    def __init__(self):\n        self.client = Client(access_token=os.environ['SQUARE_TOKEN'], environment='production')\n\n    def create_payment(self, amount_cents, currency, source_id, note):\n        body = {\n            'source_id': source_id,\n            'idempotency_key': str(amount_cents) + currency,\n            'amount_money': {'amount': amount_cents, 'currency': currency},\n            'note': note\n        }\n        result = self.client.payments.create_payment(body)\n        if result.is_success():\n            return result.body\n        raise Exception(result.errors)\n```",
+      "metadata": { "module": "square" }
+    }
+  ]
+}

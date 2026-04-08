@@ -1,0 +1,23 @@
+{
+  "defaults": {
+    "timeout_seconds": 240,
+    "max_retries": 2
+  },
+  "tasks": [
+    {
+      "id": "gen-fibonacci-script",
+      "prompt": "Write a Python script that generates the first 20 Fibonacci numbers, prints them, and saves them to fibonacci.txt. Include a brief docstring.",
+      "metadata": { "language": "python" }
+    },
+    {
+      "id": "gen-http-client",
+      "prompt": "Write a Python class HttpClient with methods: get(url, params), post(url, json_body), and delete(url). Use the requests library. Handle connection errors and non-2xx responses by raising descriptive exceptions. Include type hints.",
+      "metadata": { "language": "python" }
+    },
+    {
+      "id": "gen-rate-limiter",
+      "prompt": "Implement a Python token bucket rate limiter class. It should support: configurable rate (tokens/sec) and burst size, a blocking acquire(n=1) method, and a non-blocking try_acquire(n=1) method. Thread-safe. Include usage example in docstring.",
+      "metadata": { "language": "python" }
+    }
+  ]
+}
